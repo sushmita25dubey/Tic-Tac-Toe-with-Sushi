@@ -8,18 +8,7 @@ A modern, responsive **Tic-Tac-Toe game** where you play against **Sushi**, my c
 
 ## ✨ Live Demo
 
-🔗 **Live:** https://your-live-link.com
-
----
-
-## 📸 Preview
-
-> Add a screenshot or GIF here.
-
-```md
-assets/preview.png
-```
-
+🔗 **Live:** https://sushmita25dubey.github.io/Tic-Tac-Toe-with-Sushi/
 ---
 
 ## 🌟 Features
