@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play a cozy, premium Tic-Tac-Toe game against Sushi, your cute interactive AI desktop companion. Featuring responsive glassmorphism, dynamic animations, and synthesized audio.">
+    <title>Tic-Tac-Toe with Sushi</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="app" class="app-container">
+        <!-- SUSHI MASCOT PANEL -->
+        <div class="sushi-panel glass-card">
+            <div class="panel-header">
+                <span class="companion-status"><span class="status-indicator online"></span>Sushi is Active</span>
+            </div>
+
+            <!-- Speech Bubble -->
+            <div class="speech-bubble-container">
+                <div class="speech-bubble" id="sushi-speech-bubble">
+                    <p id="sushi-speech-text">Hello! Let's play some Tic-Tac-Toe! 😊</p>
+                    <span class="speech-tail"></span>
+                </div>
+            </div>
+
+            <!-- Mascot Character Wrapper -->
+            <div class="sushi-character-wrapper" id="sushi-character">
+                <!-- Mascot Base Image -->
+                <img src="sushi.png" alt="Sushi Mascot" class="sushi-base-img" id="sushi-base-image">
+                <!-- Mascot Shadow -->
+                <div class="sushi-shadow"></div>
+            </div>
+            
+            <div class="sushi-footer-info">
+                <p class="sushi-desc">"I am programmed to win, but I promise to be nice!❤️"</p>
+            </div>
+        </div>
+
+        <!-- TIC-TAC-TOE GAME PLAY PANEL -->
+        <div class="game-panel glass-card">
+            <!-- Header Settings / Theme Toggle -->
+            <div class="game-header">
+                <div class="logo">
+                    <i class="fa-solid fa-gamepad game-logo-icon"></i>
+                    <h1>Sushi's Board</h1>
+                </div>
+                <div class="controls-top">
+                    <!-- Sound Toggle -->
+                    <button class="icon-btn" id="sound-toggle" aria-label="Toggle Sound">
+                        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                    </button>
+                    <!-- Dark/Light Theme Toggle -->
+                    <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="scoreboard-container">
+                <div class="score-card player-score active-turn" id="player-score-card">
+                    <span class="score-label">Player (X)</span>
+                    <span class="score-val" id="score-player">0</span>
+                </div>
+                <div class="score-card tie-score">
+                    <span class="score-label">Draws</span>
+                    <span class="score-val" id="score-ties">0</span>
+                </div>
+                <div class="score-card ai-score" id="ai-score-card">
+                    <span class="score-label">Sushi (O)</span>
+                    <span class="score-val" id="score-ai">0</span>
+                </div>
+            </div>
+
+            <!-- Game Mode Status -->
+            <div class="game-status-bar">
+                <span id="turn-status-text">Your Turn! Make a move.</span>
+            </div>
+
+            <!-- 3x3 Grid Board -->
+            <div class="board-wrapper">
+                <div class="board-grid" id="game-board">
+                    <button class="board-cell" data-index="0" aria-label="Cell 1"></button>
+                    <button class="board-cell" data-index="1" aria-label="Cell 2"></button>
+                    <button class="board-cell" data-index="2" aria-label="Cell 3"></button>
+                    <button class="board-cell" data-index="3" aria-label="Cell 4"></button>
+                    <button class="board-cell" data-index="4" aria-label="Cell 5"></button>
+                    <button class="board-cell" data-index="5" aria-label="Cell 6"></button>
+                    <button class="board-cell" data-index="6" aria-label="Cell 7"></button>
+                    <button class="board-cell" data-index="7" aria-label="Cell 8"></button>
+                    <button class="board-cell" data-index="8" aria-label="Cell 9"></button>
+                    <!-- Winning Strike Line Layer -->
+                    <div class="winning-line" id="win-line"></div>
+                </div>
+            </div>
+
+            <!-- Footer Controls -->
+            <div class="game-footer-controls">
+                <!-- Difficulty Selection -->
+                <div class="difficulty-control">
+                    <label for="difficulty-select"><i class="fa-solid fa-brain"></i> Difficulty</label>
+                    <div class="difficulty-buttons">
+                        <button class="diff-btn active" data-difficulty="easy">Easy</button>
+                        <button class="diff-btn" data-difficulty="medium">Medium</button>
+                        <button class="diff-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+
+                <!-- Reset Board -->
+                <button class="btn-primary" id="restart-btn">
+                    <i class="fa-solid fa-rotate-right"></i> Restart Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Companion / Speech Scripts -->
+    <script src="sushi.js"></script>
+    <!-- Game Engine Script -->
+    <script src="game.js"></script>
+</body>
+</html>

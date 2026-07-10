@@ -1,0 +1,965 @@
+/* ==========================================================================
+   SUSHI TIC-TAC-TOE - MASTER STYLE SHEET (Cozy Glassmorphism Theme)
+   ========================================================================== */
+
+/* --- CSS Variables & Themes --- */
+:root {
+    /* Color Palette - Light Mode (Default Pastel Cozy Developer) */
+    --bg-primary: #f6f3ed;
+    --bg-gradient: linear-gradient(135deg, #fbf7f0 0%, #eef1f6 50%, #fdeae2 100%);
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --text-primary: #2f1e19;
+    --text-muted: #7e6f69;
+    
+    --accent-color: #ff8a8a;
+    --accent-hover: #ff6b6b;
+    --accent-glow: rgba(255, 138, 138, 0.4);
+    
+    --x-color: #ff5757;
+    --x-glow: rgba(255, 87, 87, 0.4);
+    --o-color: #3b9cff;
+    --o-glow: rgba(59, 156, 255, 0.4);
+    
+    --cell-bg: rgba(255, 255, 255, 0.6);
+    --cell-hover: rgba(255, 255, 255, 0.85);
+    --cell-border: rgba(47, 30, 25, 0.08);
+    
+    --scoreboard-bg: rgba(255, 255, 255, 0.35);
+    --scoreboard-border: rgba(255, 255, 255, 0.4);
+    
+    --shadow-color: rgba(165, 137, 126, 0.12);
+    --shadow-glow: rgba(255, 138, 138, 0.2);
+    
+    --glass-blur: 24px;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Speech Bubble */
+    --speech-bg: rgba(255, 255, 255, 0.8);
+    --speech-border: rgba(47, 30, 25, 0.1);
+    
+    /* Winning Line */
+    --win-line-color: #ffaa54;
+    
+    /* Mascot Skin Mask (to blend with pixel art face) */
+    --sushi-skin-color: #fdd7bf;
+}
+
+body.dark-mode {
+    /* Color Palette - Dark Mode (Cyberpunk Plum/Midnight Cozy) */
+    --bg-primary: #120c18;
+    --bg-gradient: linear-gradient(135deg, #1e0f29 0%, #0d0f21 50%, #151620 100%);
+    --card-bg: rgba(30, 20, 38, 0.55);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --text-primary: #f2eef5;
+    --text-muted: #aaa3b2;
+    
+    --accent-color: #ff6090;
+    --accent-hover: #ff3c73;
+    --accent-glow: rgba(255, 96, 144, 0.4);
+    
+    --x-color: #ff4775;
+    --x-glow: rgba(255, 71, 117, 0.5);
+    --o-color: #00e5ff;
+    --o-glow: rgba(0, 229, 255, 0.5);
+    
+    --cell-bg: rgba(255, 255, 255, 0.04);
+    --cell-hover: rgba(255, 255, 255, 0.09);
+    --cell-border: rgba(255, 255, 255, 0.06);
+    
+    --scoreboard-bg: rgba(0, 0, 0, 0.25);
+    --scoreboard-border: rgba(255, 255, 255, 0.04);
+    
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --shadow-glow: rgba(255, 96, 144, 0.25);
+    
+    --speech-bg: rgba(35, 24, 45, 0.85);
+    --speech-border: rgba(255, 255, 255, 0.08);
+    
+    --win-line-color: #ffd043;
+}
+
+/* --- Base Resets & Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    background-image: var(--bg-gradient);
+    min-height: 100vh;
+    height: 100vh;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* Background Blobs */
+.background-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+    animation: blob-float 20s infinite ease-in-out alternate;
+}
+
+.dark-mode .blob {
+    opacity: 0.15;
+    mix-blend-mode: screen;
+}
+
+.blob-1 {
+    width: 450px;
+    height: 450px;
+    background: #ffc2c2;
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: #c3e2ff;
+    bottom: -15%;
+    right: -10%;
+    animation-delay: 5s;
+}
+
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: #ffd6f3;
+    top: 40%;
+    left: 45%;
+    animation-delay: 10s;
+}
+
+@keyframes blob-float {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -60px) scale(1.1); }
+    100% { transform: translate(-30px, 20px) scale(0.9); }
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* --- Container App Layout (Locked to Viewport) --- */
+.app-container {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 1.5vw;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100%;
+    justify-content: center;
+    align-items: stretch;
+    z-index: 10;
+    padding: 2vh 2vw;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* --- Glassmorphic Cards --- */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 16px 40px var(--shadow-color);
+    padding: clamp(1rem, 2vh, 2.2rem);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* LEFT PANEL: SUSHI MASCOT (35% Width) */
+.sushi-panel {
+    flex: 0 0 35%;
+    width: 35%;
+    height: 100%;
+    min-width: 0; /* Let flex scale it down */
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2vh 1.5vw;
+}
+
+.panel-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1vh;
+}
+
+.companion-status {
+    font-size: clamp(0.7rem, 1.4vh, 0.85rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-indicator.online {
+    background: #00e676;
+    box-shadow: 0 0 8px #00e676;
+    animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Speech Bubble System */
+.speech-bubble-container {
+    width: 100%;
+    min-height: 9vh;
+    max-height: 12vh;
+    margin-bottom: 1vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    z-index: 5;
+}
+
+.speech-bubble {
+    background: var(--speech-bg);
+    border: 1px solid var(--speech-border);
+    border-radius: clamp(12px, 2vh, 20px);
+    padding: clamp(8px, 1.2vh, 12px) clamp(12px, 1.2vw, 20px);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    position: relative;
+    max-width: 90%;
+    width: auto;
+    text-align: center;
+    animation: speech-bounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform-origin: bottom center;
+}
+
+.speech-bubble p {
+    font-size: clamp(0.75rem, 1.6vh, 0.95rem);
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.speech-tail {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--speech-bg);
+    z-index: 2;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 11px solid var(--speech-border);
+    z-index: 1;
+}
+
+@keyframes speech-bounce {
+    0% { transform: translateY(10px) scale(0.9); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Mascot Image and Face Wrapper - Center & Large Scale */
+.sushi-character-wrapper {
+    position: relative;
+    height: clamp(220px, 58vh, 550px);
+    aspect-ratio: 387 / 541;
+    margin: auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: visible;
+    transform-origin: center bottom;
+}
+
+/* Mascot Shadow */
+.sushi-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    filter: blur(4px);
+    z-index: -1;
+    pointer-events: none;
+    animation: shadow-breath 3.5s ease-in-out infinite;
+}
+
+/* Base floating / breathing animation */
+.sushi-character-wrapper.floating {
+    animation: sushi-breath 3.5s ease-in-out infinite;
+}
+
+/* Shake animation (when player wins / AI loses) */
+.sushi-character-wrapper.shaking {
+    animation: sushi-shake 0.5s ease-in-out;
+}
+
+/* Bounce animation (when AI wins / happy) */
+.sushi-character-wrapper.bouncing {
+    animation: sushi-bounce 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite alternate;
+}
+
+/* Wave/Tilt animation (play again invites) */
+.sushi-character-wrapper.waving {
+    animation: sushi-wave 1s ease-in-out infinite alternate;
+}
+
+.sushi-base-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+}
+
+/* Facial SVG Overlay Positioning (Relative to wrapper) */
+.sushi-face-svg {
+    position: absolute;
+    left: 38.75%;
+    top: 24.95%;
+    width: 23.25%;
+    height: 9.24%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* SVG Helpers */
+.hidden {
+    display: none !important;
+}
+
+/* Thinking Indicator (Floating Retro 3-Dot) */
+.thinking-bubble-icon {
+    position: absolute;
+    top: 15%;
+    left: 68%;
+    transform: translate(-50%, -50%);
+    background: var(--speech-bg);
+    border: 1px solid var(--speech-border);
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: none;
+    gap: 4px;
+    align-items: center;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    animation: pop-appear 0.25s forwards;
+    z-index: 10;
+}
+
+.thinking-bubble-icon.active {
+    display: flex;
+}
+
+.thinking-bubble-icon .dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    display: inline-block;
+    animation: thinking-dots 1.4s infinite ease-in-out both;
+}
+
+.thinking-bubble-icon .dot:nth-child(1) { animation-delay: -0.32s; }
+.thinking-bubble-icon .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes thinking-dots {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+@keyframes pop-appear {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Particle Container */
+.particle-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+    overflow: visible;
+}
+
+/* Particle items */
+.particle {
+    position: absolute;
+    font-size: 1.4rem;
+    pointer-events: none;
+    animation: particle-fade-up 1.6s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes particle-fade-up {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-70px) translateX(var(--move-x, 15px)) scale(1.1); opacity: 0; }
+}
+
+.sushi-footer-info {
+    width: 100%;
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.sushi-desc {
+    font-size: clamp(0.65rem, 1.3vh, 0.8rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* RIGHT PANEL: GAME BOARD & CONTROLS (65% Width) */
+.game-panel {
+    flex: 0 0 65%;
+    width: 65%;
+    height: 100%;
+    min-width: 0; /* Let flex scale it down */
+    justify-content: space-between;
+    padding: 2vh 2vw;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5vh;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-logo-icon {
+    font-size: clamp(1.2rem, 2.4vh, 1.8rem);
+    color: var(--accent-color);
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 2.4vh, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.controls-top {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    color: var(--text-primary);
+    width: clamp(32px, 4.5vh, 40px);
+    height: clamp(32px, 4.5vh, 40px);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.icon-btn:hover {
+    transform: translateY(-2px);
+    background: var(--cell-hover);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    box-shadow: 0 6px 16px var(--shadow-glow);
+}
+
+/* Scoreboard */
+.scoreboard-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(8px, 1vw, 16px);
+    margin-bottom: 1.5vh;
+}
+
+.score-card {
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    border-radius: clamp(10px, 1.8vh, 18px);
+    padding: clamp(6px, 1.2vh, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.score-label {
+    font-size: clamp(0.6rem, 1.2vh, 0.75rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.score-val {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 2.4vh, 1.6rem);
+    font-weight: 700;
+}
+
+.score-card.player-score.active-turn {
+    border-color: var(--x-color);
+    box-shadow: 0 0 16px var(--x-glow);
+    background: rgba(255, 87, 87, 0.05);
+}
+
+.score-card.ai-score.active-turn {
+    border-color: var(--o-color);
+    box-shadow: 0 0 16px var(--o-glow);
+    background: rgba(59, 156, 255, 0.05);
+}
+
+/* Game Status Bar */
+.game-status-bar {
+    width: 100%;
+    text-align: center;
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    border-radius: clamp(8px, 1.2vh, 12px);
+    padding: clamp(4px, 0.8vh, 8px);
+    font-size: clamp(0.75rem, 1.6vh, 0.9rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5vh;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+/* Grid Board Wrapper & Grid - Auto Scales to fit Screen */
+.board-wrapper {
+    position: relative;
+    height: clamp(180px, 42vh, 450px);
+    aspect-ratio: 1;
+    margin: 0 auto clamp(1vh, 2vh, 3vh);
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    border-radius: clamp(14px, 2vh, 24px);
+    padding: clamp(6px, 1vh, 12px);
+    box-shadow: inset 0 2px 8px var(--shadow-color), 0 8px 24px var(--shadow-color);
+    box-sizing: border-box;
+}
+
+.board-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: clamp(6px, 1vh, 12px);
+    width: 100%;
+    height: 100%;
+}
+
+/* Board Cell Items */
+.board-cell {
+    background: var(--cell-bg);
+    border: 1px solid var(--cell-border);
+    border-radius: clamp(8px, 1.2vh, 14px);
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+.board-cell:hover:not(.x):not(.o) {
+    background: var(--cell-hover);
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+    box-shadow: 0 6px 14px var(--shadow-glow);
+}
+
+.board-cell:active:not(.x):not(.o) {
+    transform: scale(0.95);
+}
+
+/* Marks appearance */
+@keyframes mark-appear {
+    0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+    70% { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.board-cell.x::before {
+    content: "X";
+    color: var(--x-color);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vh, 3rem);
+    font-weight: 700;
+    animation: mark-appear 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    text-shadow: 0 0 10px var(--x-glow);
+}
+
+.board-cell.o::before {
+    content: "O";
+    color: var(--o-color);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vh, 3rem);
+    font-weight: 700;
+    animation: mark-appear 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    text-shadow: 0 0 10px var(--o-glow);
+}
+
+/* Glowing winning cells */
+.board-cell.win-glow {
+    animation: cell-glow-pulse 1.5s infinite alternate;
+}
+
+@keyframes cell-glow-pulse {
+    0% {
+        box-shadow: 0 0 8px var(--accent-glow);
+        border-color: var(--accent-color);
+        background: var(--cell-hover);
+    }
+    100% {
+        box-shadow: 0 0 20px var(--accent-color);
+        border-color: var(--accent-color);
+        background: var(--cell-hover);
+        transform: scale(1.02);
+    }
+}
+
+/* Strike-through Winning Line */
+.winning-line {
+    position: absolute;
+    height: 6px;
+    background: var(--win-line-color);
+    border-radius: 3px;
+    box-shadow: 0 0 15px var(--win-line-color);
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    width: 0px;
+    transform-origin: left center;
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.2s ease;
+}
+
+.winning-line.active {
+    opacity: 1;
+}
+
+/* Footer Section Controls */
+.game-footer-controls {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1vh, 14px);
+}
+
+/* Difficulty Button Bar */
+.difficulty-control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.difficulty-control label {
+    font-size: clamp(0.65rem, 1.3vh, 0.8rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.difficulty-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--scoreboard-bg);
+    border: 1px solid var(--scoreboard-border);
+    border-radius: clamp(8px, 1.2vh, 14px);
+    padding: 3px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+.diff-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: clamp(0.7rem, 1.4vh, 0.85rem);
+    font-weight: 600;
+    padding: clamp(4px, 0.8vh, 8px) 0;
+    border-radius: clamp(6px, 1vh, 10px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.diff-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.diff-btn.active {
+    background: var(--cell-hover);
+    color: var(--accent-color);
+    box-shadow: 0 4px 12px var(--shadow-glow);
+}
+
+/* Primary Restart Button */
+.btn-primary {
+    width: 100%;
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: clamp(10px, 1.5vh, 16px);
+    padding: clamp(8px, 1.2vh, 14px) 20px;
+    font-family: var(--font-heading);
+    font-size: clamp(0.8rem, 1.6vh, 1rem);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px var(--accent-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --- Mascot Keyframe Animations --- */
+
+/* Sushi Breathing - Bobbing 3px, scaling 1.015, and swaying 0.6deg */
+@keyframes sushi-breath {
+    0%, 100% {
+        transform: translateY(0) scale(1) rotate(-0.6deg);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.015) rotate(0.6deg);
+    }
+}
+
+/* Shadow Breathing - Synchronized scale & opacity expansion */
+@keyframes shadow-breath {
+    0%, 100% {
+        transform: translateX(-50%) scale(0.9);
+        opacity: 0.55;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 0.85;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM MEDIA QUERIES (Zero-Scroll Strict Lock)
+   ========================================================================== */
+
+/* Tablet scale adjustment */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .app-container {
+        gap: 1.2vw;
+        padding: 1.5vh 1.5vw;
+    }
+    
+    .sushi-panel {
+        flex: 0 0 38%;
+        width: 38%;
+    }
+    
+    .game-panel {
+        flex: 0 0 60%;
+        width: 60%;
+    }
+    
+    .board-wrapper {
+        height: clamp(160px, 36vh, 320px);
+    }
+    
+    .sushi-character-wrapper {
+        height: clamp(200px, 50vh, 440px);
+    }
+}
+
+/* Portrait mobile layout (Sushi top, Board bottom, no scrolling) */
+@media (max-width: 767px) {
+    .app-container {
+        flex-direction: column;
+        height: 100vh;
+        width: 100vw;
+        padding: 1vh;
+        gap: 1vh;
+        overflow: hidden;
+    }
+
+    .sushi-panel {
+        flex: 0 0 32vh;
+        height: 32vh;
+        width: 100%;
+        padding: 1vh 3vw;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5vh;
+        overflow: hidden;
+        box-shadow: 0 8px 24px var(--shadow-color);
+    }
+
+    .panel-header {
+        display: none; /* Hide header on mobile to save vertical space */
+    }
+
+    .speech-bubble-container {
+        width: 100%;
+        min-height: auto;
+        max-height: 9vh;
+        margin-bottom: 0.5vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-width: 80%;
+    }
+
+    .speech-bubble {
+        max-width: 100%;
+        border-radius: 14px;
+        padding: 8px 12px;
+    }
+
+    .speech-bubble p {
+        font-size: 0.8rem;
+    }
+
+    .sushi-character-wrapper {
+        height: 18vh;
+        max-height: 130px;
+        margin: 0 auto;
+        flex: 0 0 auto;
+    }
+
+    .sushi-footer-info {
+        display: none; /* Hide Quote on mobile to save vertical space */
+    }
+
+    .game-panel {
+        flex: 0 0 calc(68vh - 2vh);
+        height: calc(68vh - 2vh);
+        width: 100%;
+        padding: 1.5vh 3vw;
+        box-shadow: 0 16px 40px var(--shadow-color);
+    }
+
+    .game-header {
+        margin-bottom: 1vh;
+    }
+
+    .scoreboard-container {
+        margin-bottom: 1vh;
+    }
+
+    .game-status-bar {
+        margin-bottom: 1vh;
+    }
+
+    .board-wrapper {
+        height: clamp(160px, 30vh, 260px);
+        margin-bottom: 1vh;
+        padding: 6px;
+    }
+
+    .board-grid {
+        gap: 6px;
+    }
+
+    .game-footer-controls {
+        gap: 6px;
+    }
+    
+    .btn-primary {
+        padding: 8px 20px;
+    }
+}
