@@ -1,6 +1,6 @@
 # 🎮 Tic-Tac-Toe with Sushi
 
-> **Day 6 of my #30DaysBuildSomethingNew Challenge** 🚀
+> **Day 6 of my #BuildSomethingNew Challenge** 🚀
 
 A modern, responsive **Tic-Tac-Toe game** where you play against **Sushi**, my cute AI desktop companion. Instead of a traditional opponent, Sushi interacts with you through dynamic dialogue, creating a fun and engaging gameplay experience.
 
