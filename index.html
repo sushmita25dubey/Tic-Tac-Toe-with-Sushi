@@ -5,17 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Play a cozy, premium Tic-Tac-Toe game against Sushi, your cute interactive AI desktop companion. Featuring responsive glassmorphism, dynamic animations, and synthesized audio.">
     <title>Tic-Tac-Toe with Sushi</title>
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="light-mode">
-    <!-- Canvas for Confetti -->
     <canvas id="confetti-canvas"></canvas>
 
     <div class="background-decorations">
@@ -25,12 +21,11 @@
     </div>
 
     <div id="app" class="app-container">
-        <!-- SUSHI MASCOT PANEL -->
         <div class="sushi-panel glass-card">
             <div class="panel-header">
                 <span class="companion-status"><span class="status-indicator online"></span>Sushi is Active</span>
             </div>
-
+            
             <!-- Speech Bubble -->
             <div class="speech-bubble-container">
                 <div class="speech-bubble" id="sushi-speech-bubble">
@@ -54,7 +49,7 @@
 
         <!-- TIC-TAC-TOE GAME PLAY PANEL -->
         <div class="game-panel glass-card">
-            <!-- Header Settings / Theme Toggle -->
+            <!-- Header Settings  -->
             <div class="game-header">
                 <div class="logo">
                     <i class="fa-solid fa-gamepad game-logo-icon"></i>
@@ -88,12 +83,10 @@
                 </div>
             </div>
 
-            <!-- Game Mode Status -->
+        
             <div class="game-status-bar">
                 <span id="turn-status-text">Your Turn! Make a move.</span>
             </div>
-
-            <!-- 3x3 Grid Board -->
             <div class="board-wrapper">
                 <div class="board-grid" id="game-board">
                     <button class="board-cell" data-index="0" aria-label="Cell 1"></button>
@@ -110,7 +103,7 @@
                 </div>
             </div>
 
-            <!-- Footer Controls -->
+            
             <div class="game-footer-controls">
                 <!-- Difficulty Selection -->
                 <div class="difficulty-control">
@@ -130,9 +123,7 @@
         </div>
     </div>
 
-    <!-- Companion / Speech Scripts -->
     <script src="sushi.js"></script>
-    <!-- Game Engine Script -->
     <script src="game.js"></script>
 </body>
 </html>
